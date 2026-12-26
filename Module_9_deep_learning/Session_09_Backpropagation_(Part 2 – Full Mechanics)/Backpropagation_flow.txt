@@ -1,0 +1,40 @@
+BackPropagation Flow 
+
+1) input Data 
+
+2) Forward Propagation 
+
+3) Calculate Loss
+
+4) BackPropagation - Calculate Gradients 
+
+5) Gradient Descent - Update Weights 
+
+6) Repeat Training
+
+x -> z -> a -> L 
+
+x : input 
+z : Weighted Sum
+a : activation Output 
+L : Loss
+
+dL / dz = dL/da * da/dz
+
+યાદ રાખવાની Trick
+
+Chain Rule = નાના નાના ફેરફારોના સંબંધને multiply કરીને આખી chain નો ફેરફાર શોધવો.
+
+Sigmoid Activation : 1 / 1 + e-z
+
+MSE Loss (L) = 1/2 (y~ - y)**2
+
+y~ = predicted Output 
+y = actual output 
+
+Backpropagation યાદ રાખવાની 5 Steps
+1. Output error calculate કરો.
+2. Output Weight નો gradient શોધો.
+3. Error ને Hidden Layer સુધી પાછો મોકલો.
+4. Hidden Weight નો gradient શોધો.
+5. Gradient Descent થી Weights update કરો.

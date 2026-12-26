@@ -1,0 +1,17 @@
+1) input data 
+
+2) Forward Propagation : model prediction kare
+
+3) Loss Calculation : prediction ketlu wrong/false te check karse
+
+4) Backpropagation : Error na aadhare gradients learn find karse
+
+5) Gradiend Descent : Weights and bias Update karse
+
+aa flow repet thay loas low thay
+
+
+Gradient Descent Formula 
+
+Wnew = Wold - sigmoL / sigmoW
+	

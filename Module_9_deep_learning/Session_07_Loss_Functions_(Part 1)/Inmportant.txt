@@ -1,0 +1,8 @@
+Numerical - MSE / MAE 
+Binary - BCE : Binracy cross entropy
+Multi-class - CCE : Categorical cross entropy
+
+
+Loss: Model ની prediction કેટલી ખોટી છે તે માપે છે.
+
+Accuracy: Model એ કેટલા predictions સાચા કર્યા તેનું percentage માપે છે.

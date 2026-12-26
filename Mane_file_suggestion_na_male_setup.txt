@@ -1,0 +1,74 @@
+1. Python અને Jupyter extensions ચેક કરો
+VS Code માં Extensions (Ctrl + Shift + X) ખોલો અને આ ત્રણ extensions install કરો:
+
+Python – Microsoft
+
+Pylance – Microsoft
+
+Jupyter – Microsoft
+
+What's New for Python, Java in Visual Studio Code -- Visual Studio Magazine
+ 
+2. Pylance language server ચેક કરો
+VS Code માં Ctrl + Shift + P દબાવો.
+
+Search કરો: Python: Select Language Server (જો ઉપલબ્ધ હોય).
+
+Pylance select કરો.
+
+ત્યારબાદ Ctrl + Shift + P માં Developer: Reload Window ચલાવો.
+
+3. Notebook માં Kernel ચેક કરો
+તમારી .ipynb file ખોલો.
+
+ઉપર જમણી બાજુ Kernel પર click કરો.
+
+Select કરેલું Kernel એ જ Python environment હોવું જોઈએ જેમાં NumPy install કર્યું છે.
+
+4. NumPy ખરેખર કામ કરે છે કે નહીં તે ચેક કરો
+Jupyter cell માં આ code ચલાવો:
+
+
+python
+import numpy as np
+
+print(np.__version__)
+print(np.array([1, 2, 3]))
+print(np.mean([10, 20, 30]))
+જો output આવે તો NumPy બરાબર install છે.
+
+5. Autocomplete manually enable કરો
+VS Code માં Settings ખોલો (Ctrl + ,).
+
+Search કરો:
+
+Editor: Quick Suggestions → Enabled
+
+Editor: Suggest On Trigger Characters → Enabled
+
+Python: Language Server → Pylance (જો setting ઉપલબ્ધ હોય)
+
+મને આ એક વાત જણાવો:
+તમારી સમસ્યા કઈ છે?
+
+1. શું થાય છે?
+
+
+np. લખ્યા પછી suggestions નથી આવતાં.
+
+
+np.array લખું ત્યારે suggestions નથી આવતાં.
+
+
+NumPy import કરતી વખતે error આવે છે.
+
+Python file અને Jupyter બંનેમાં autocomplete નથી.
+2. તમે કઈ file માં કામ કરો છો?
+
+
+Jupyter Notebook (.ipynb)
+
+Python file (.py)
+
+બંને
+તમને આ સમસ્યાનું ચોક્કસ solution અપાવીશ. 👍

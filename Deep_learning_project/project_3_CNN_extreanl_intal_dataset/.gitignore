@@ -1,0 +1,8 @@
+# Dataset
+dataset/
+seg_train/
+seg_test/
+seg_pred/
+
+# Jupyter
+.ipynb_checkpoints/

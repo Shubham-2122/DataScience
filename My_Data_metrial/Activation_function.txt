@@ -1,0 +1,10 @@
+Activation function : Neuron na output ne transform kare and network ne Complex patterns learn karse
+exmplae : simple addition and multiplication karo complete problem learn time na hoy 
+Activation funcion model ne Non-linear relationships kahe
+
+total 4 types 
+
+1) Relu : Rectified Liner Unit 
+ 	f(x) = max(0,x)
+	Input negative hoy to output 0 aave
+	input positive hoy output same rese

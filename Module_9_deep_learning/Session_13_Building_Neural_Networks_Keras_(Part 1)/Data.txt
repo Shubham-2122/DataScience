@@ -1,0 +1,1348 @@
+9.13 – Building Neural Networks in Keras (Part 1)
+આજે આપણે ખરેખર Neural Network બનાવતાં શીખીશું. અત્યાર સુધીના sessions માં આપણે ANN ના concepts, Activation Functions, Backpropagation, Optimizers, Regularization અને TensorFlow/Keras શીખ્યા છે.
+
+હવે આ બધું ભેગું કરીને એક working Neural Network બનાવવાનું છે.
+
+આ session નો મુખ્ય હેતુ: Keras નો ઉપયોગ કરીને 3-layer ANN બનાવવો, તેને compile કરવો, train કરવો અને નવા data પર prediction કરવું.
+
+આપણે દરેક concept ને beginner level થી સમજશું અને વધારે real-life examples લઈશું.
+1. Neural Network શું છે?
+English Definition: A Neural Network is a machine learning model inspired by the structure of the human brain. It learns patterns from data using connected artificial neurons.
+
+ગુજરાતીમાં: Neural Network એ એક એવો model છે જે data માંથી patterns શીખે છે અને પછી prediction કરે છે.
+Real-life example – Student Pass/Fail Prediction
+ધારો કે એક college માં વિદ્યાર્થી Pass થશે કે Fail તે predict કરવું છે.
+
+તમારી પાસે આ information છે:
+- Study Hours
+- Attendance
+- Previous Marks
+- Assignment Score
+હવે આપણે આ information Neural Network માં આપીએ.
+medium.com
+
+
+Model અંદરથી patterns શીખશે અને output આપશે:
+- 1 = Pass
+- 0 = Fail
+ઉદાહરણ તરીકે model output 0.85 આપે તો તે Pass class તરફ prediction કરે છે. આ probability તરીકે interpret કરી શકાય છે જો model યોગ્ય રીતે trained અને calibrated હોય.
+Neural Network માં ત્રણ મુખ્ય parts
+Part	કામ	Example
+Input Layer	Data લે છે	Study Hours
+Hidden Layer	Patterns શીખે છે	Student performance patterns
+Output Layer	Result આપે છે	Pass / Fail
+યાદ રાખો: Input → Hidden → Output = Basic Neural Network.
+2. Artificial Neuron શું છે?
+Neuron એ Neural Network નો basic building block છે.
+
+ધારો કે તમે વિદ્યાર્થીના result વિશે નિર્ણય લો છો.
+
+તમે ત્રણ બાબતો જુઓ છો:
+- Study Hours
+- Attendance
+- Previous Marks
+દરેક બાબતને તમે અલગ importance આપો છો. Neural Network માં આ importance ને Weight કહે છે.
+
+Neuron આ inputs અને weights નો ઉપયોગ કરીને calculation કરે છે.
+mdpi.com
+
+
+Neuron નું Formula
+\[
+z=w_1x_1+w_2x_2+w_3x_3+b
+\]
+
+પછી:
+\[
+Output=f(z)
+\]
+
+અહીં:
+- \(x\) = Input values.
+- \(w\) = Weights.
+- \(b\) = Bias.
+- \(z\) = Weighted sum.
+- \(f\) = Activation Function.
+Simple example:
+
+ધારો કે:
+- Study Hours = 5
+- Attendance = 80
+- Previous Marks = 70
+Model આ values ને અલગ weights આપીને calculation કરશે અને activation function દ્વારા output બનાવશે.
+3. Keras માં Layers કેવી રીતે બનાવવી?
+પાછલા session માં આપણે Dense layer જોઈ હતી.
+
+હવે વધારે સારી રીતે સમજીએ.
+
+Dense Layer Definition: A Dense layer is a fully connected layer where each neuron receives input from all neurons in the previous layer.
+Example
+from tensorflow.keras.layers import Dense
+
+Dense(8, activation="relu")
+
+
+અહીં:
+- Dense = Fully connected layer.
+- 8 = 8 neurons.
+- activation="relu" = ReLU activation function.
+Neurons શું છે?
+ધારો કે તમે એક class માં 8 teachers રાખ્યા છે અને દરેક teacher student ની performance નો અલગ aspect જુએ છે.
+
+તેવી જ રીતે Dense layer માં 8 neurons અલગ-अलग patterns શીખી શકે છે.
+Layer બનાવવાના અલગ Examples
+Example 1 – 4 Neurons
+Dense(4, activation="relu")
+
+
+Example 2 – 16 Neurons
+Dense(16, activation="relu")
+
+
+Example 3 – 32 Neurons
+Dense(32, activation="relu")
+
+
+Example 4 – Output Layer
+Dense(1, activation="sigmoid")
+
+
+Binary classification માં એક output neuron અને sigmoid activation વાપરી શકાય છે.
+4. Activation Functions શું છે?
+English Definition: An activation function introduces non-linearity into a neural network, allowing it to learn complex patterns.
+
+ગુજરાતીમાં: Activation Function neuron ના output ને transform કરે છે અને network ને complex patterns શીખવામાં મદદ કરે છે.
+
+ધારો કે તમે ફક્ત simple addition અને multiplication જ કરો તો complex problems શીખવાની capacity મર્યાદિત રહે છે.
+
+Activation functions model ને non-linear relationships શીખવામાં મદદ કરે છે.
+
+આપણે મુખ્ય ચાર activation functions સમજીએ.
+A. ReLU – Rectified Linear Unit
+\[
+f(x)=\max(0,x)
+\]
+
+medium.com
+
+
+સરળ ભાષામાં:
+- Input negative હોય તો output 0.
+- Input positive હોય તો output એ જ રહે.
+Example:
+Input	Output
+-5	0
+-2	0
+0	0
+3	3
+8	8
+Python:
+import tensorflow as tf
+
+x = tf.constant([-5.0, -2.0, 0.0, 3.0, 8.0])
+
+result = tf.nn.relu(x)
+
+print(result.numpy())
+
+
+Output:
+[0. 0. 0. 3. 8.]
+
+
+ક્યાં ઉપયોગ થાય? સામાન્ય રીતે hidden layers માં.
+B. Sigmoid Function
+\[
+f(x)=\frac{1}{1+e^{-x}}
+\]
+
+medium.com
+
+
+સરળ ભાષામાં: Sigmoid કોઈપણ real input ને 0 અને 1 વચ્ચેની value માં convert કરે છે.
+Input	Approx Output
+-5	0.007
+-2	0.119
+0	0.5
+2	0.881
+5	0.993
+Python:
+x = tf.constant([-5.0, -2.0, 0.0, 2.0, 5.0])
+
+result = tf.nn.sigmoid(x)
+
+print(result.numpy())
+
+
+ક્યાં ઉપયોગ થાય? Binary classification ના output layer માં.
+C. Tanh Function
+\[
+f(x)=\tanh(x)
+\]
+
+mbrenndoerfer.com
+
+
+Tanh output -1 થી +1 વચ્ચે આપે છે.
+Input	Approx Output
+-2	-0.964
+-1	-0.762
+0	0
+1	0.762
+2	0.964
+Python:
+x = tf.constant([-2.0, -1.0, 0.0, 1.0, 2.0])
+
+result = tf.nn.tanh(x)
+
+print(result.numpy())
+
+
+ક્યાં ઉપયોગ થાય? કેટલીક neural network architectures અને hidden layers માં.
+D. Softmax Function
+Softmax multiple classes માટે probabilities આપે છે.
+
+ધારો કે fruit classification કરવું છે:
+- Apple
+- Banana
+- Orange
+Model output:
+- Apple = 0.70
+- Banana = 0.20
+- Orange = 0.10
+કુલ probability = 1.0.
+
+Python:
+x = tf.constant([[2.0, 1.0, 0.1]])
+
+result = tf.nn.softmax(x)
+
+print(result.numpy())
+
+
+ક્યાં ઉપયોગ થાય? Multi-class classification ના output layer માં.
+Activation Functions ની Revision
+Function	Output Range	Common Use
+ReLU	0 થી infinity	Hidden layers
+Sigmoid	0 થી 1	Binary output
+Tanh	-1 થી +1	કેટલીક hidden layers
+Softmax	દરેક class માટે probability	Multi-class output
+Interview shortcut:
+- Binary classification = Sigmoid.
+- Multi-class classification = Softmax.
+- Hidden layer = ReLU સામાન્ય પસંદગી.
+9.13 – Building Neural Networks in Keras (Part 1)
+આ session માં આપણે અત્યાર સુધી શીખેલા concepts નો ઉપયોગ કરીને પોતાનું Artificial Neural Network (ANN) બનાવતા શીખીશું.
+
+તમારો હેતુ પહેલાં જાતે શીખવાનો અને પછી students ને શીખવવાનો છે, એટલે દરેક topic ને ત્રણ રીતે સમજીએ:
+1. સરળ ગુજરાતી અને real-life example.
+2. Technical definition અને formula.
+3. Python/Keras માં તેનો ઉપયોગ.
+આપણે ખાસ કરીને આ topics શીખીશું:
+- Keras માં Layers બનાવવી.
+- Activation Functions.
+- Dense Neural Network.
+- Model Compile કરવું.
+- fit() વડે training કરવી.
+- Training Callbacks.
+- 3-layer ANN વડે Binary Classification.
+આખા session માં બરાબર 2 detailed practicals કરીશું.
+1. ANN શું છે?
+English Definition: An Artificial Neural Network is a machine learning model made up of connected artificial neurons that learn patterns from data.
+
+ગુજરાતીમાં: ANN એ neurons અને layers થી બનેલું model છે, જે data માંથી patterns શીખીને prediction કરે છે.
+Real-life example – Student Pass/Fail
+ધારો કે તમારે વિદ્યાર્થી Pass થશે કે Fail તે predict કરવું છે.
+
+તમારી પાસે આ માહિતી છે:
+- Study Hours
+- Attendance
+- Previous Marks
+- Assignment Score
+આ data ANN ને આપશો. ANN training દરમિયાન આ values અને result વચ્ચેનો સંબંધ શીખશે.
+frontiersin.org
+
+
+Output:
+- 1 = Pass
+- 0 = Fail
+આ જ રીતે ANN નો ઉપયોગ નીચેના કામમાં પણ થઈ શકે છે:
+Real-life problem	Input	Output
+Student Result	Study hours, marks	Pass / Fail
+Customer Churn	Usage, complaints	Leave / Stay
+Loan Approval	Income, credit history	Approve / Reject
+Email Classification	Email features	Spam / Not Spam
+Disease Classification	Medical features	Class 0 / Class 1
+નોંધ: આ ઉદાહરણો classification ની સમજ માટે છે. ખાસ કરીને medical અને loan જેવા high-stakes નિર્ણયો માટે માત્ર toy ANN prediction પર આધાર રાખવો યોગ્ય નથી.
+2. ANN ની અંદર Neuron કેવી રીતે કામ કરે છે?
+Neuron એ ANN નો basic building block છે.
+
+ધારો કે તમે એક વિદ્યાર્થીનું result predict કરો છો. તમે Study Hours, Attendance અને Previous Marks જુઓ છો.
+
+દરેક input ને model એક weight આપે છે. પછી બધા weighted inputs ને add કરીને bias ઉમેરે છે.
+\[
+z=w_1x_1+w_2x_2+w_3x_3+b
+\]
+
+પછી activation function લાગુ પડે છે:
+\[
+Output=f(z)
+\]
+
+અહીં:
+Symbol	Meaning
+\(x\)	Input value
+\(w\)	Weight
+\(b\)	Bias
+\(z\)	Weighted sum
+\(f\)	Activation function
+નાનું numerical example
+ધારો કે:
+- Study Hours = 5
+- Weight = 0.5
+- Bias = 1
+તો:
+\[
+z=(5\times0.5)+1=3.5
+\]
+
+જો ReLU લાગુ કરીએ તો:
+\[
+ReLU(3.5)=3.5
+\]
+
+આ રીતે neuron input process કરે છે.
+3. Keras માં Layers બનાવવી
+English Definition: A layer is a collection of neurons that performs a computation on input data.
+
+સરળ ગુજરાતી: Layer એટલે neurons નો group, જે input data પર calculation કરે છે.
+
+Keras માં સૌથી સામાન્ય layer છે Dense.
+from tensorflow.keras.layers import Dense
+
+Dense(8, activation="relu")
+
+
+સમજીએ:
+- Dense = Fully Connected Layer.
+- 8 = 8 neurons.
+- activation="relu" = ReLU activation function.
+Neurons ના અલગ examples
+Dense(4, activation="relu")
+
+
+4 neurons ધરાવતી layer.
+Dense(16, activation="relu")
+
+
+16 neurons ધરાવતી layer.
+Dense(32, activation="relu")
+
+
+32 neurons ધરાવતી layer.
+Neurons વધારે રાખવાથી શું થાય?
+ધારો કે model માં:
+- 4 neurons છે.
+- 16 neurons છે.
+- 64 neurons છે.
+વધારે neurons એટલે model ને વધારે patterns શીખવાની capacity મળી શકે છે. પરંતુ વધારે neurons હંમેશાં સારું પરિણામ આપશે એવું નથી. Model unnecessarily complex બને તો overfitting થઈ શકે છે.
+
+Trainer Tip: Students ને સમજાવો કે neurons ની સંખ્યા આપણે architecture design કરતી વખતે પસંદ કરીએ છીએ. Training દરમિયાન model મુખ્યત્વે weights અને biases શીખે છે.
+4. Activation Functions
+English Definition: An activation function introduces non-linearity into a neural network so that it can learn complex relationships.
+
+ગુજરાતીમાં: Activation Function neuron ના output ને transform કરે છે અને network ને complex patterns શીખવામાં મદદ કરે છે.
+A. ReLU – Hidden Layer
+\[
+ReLU(x)=\max(0,x)
+\]
+
+virtual-labs.github.io
+
+
+Input	Output
+-5	0
+-2	0
+0	0
+3	3
+8	8
+Python:
+import tensorflow as tf
+
+x = tf.constant([-5.0, -2.0, 0.0, 3.0, 8.0])
+
+result = tf.nn.relu(x)
+
+print(result.numpy())
+
+
+Output:
+[0. 0. 0. 3. 8.]
+
+
+ક્યાં ઉપયોગ થાય? સામાન્ય રીતે ANN ની hidden layers માં.
+B. Sigmoid – Binary Output Layer
+\[
+Sigmoid(x)=\frac{1}{1+e^{-x}}
+\]
+
+mbrenndoerfer.com
+
+
+Sigmoid output 0 અને 1 વચ્ચે આપે છે.
+Input	Approx Output
+-5	0.007
+-2	0.119
+0	0.500
+2	0.881
+5	0.993
+x = tf.constant([-5.0, -2.0, 0.0, 2.0, 5.0])
+
+result = tf.nn.sigmoid(x)
+
+print(result.numpy())
+
+
+Output:
+[0.0067 0.1192 0.5 0.8808 0.9933]
+
+
+ક્યાં ઉપયોગ થાય? Binary classification માં એક output neuron માટે.
+
+Example:
+- 0.85 → Class 1 તરફ prediction.
+- 0.15 → Class 0 તરફ prediction.
+C. Tanh
+\[
+Tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+\]
+
+fabriziomusacchio.com
+
+
+Tanh output -1 થી +1 વચ્ચે આપે છે.
+x = tf.constant([-2.0, -1.0, 0.0, 1.0, 2.0])
+
+print(tf.nn.tanh(x).numpy())
+
+
+Output અંદાજે:
+[-0.964 -0.762 0.0 0.762 0.964]
+
+
+D. Softmax
+Softmax multiple classes માટે probability distribution આપે છે.
+
+ધારો કે fruit classification માં:
+- Apple = 0.70
+- Banana = 0.20
+- Orange = 0.10
+કુલ probability 1.0 થાય છે.
+x = tf.constant([[2.0, 1.0, 0.1]])
+
+result = tf.nn.softmax(x)
+
+print(result.numpy())
+
+
+ક્યાં ઉપયોગ થાય? Multi-class classification ના output layer માં.
+Activation Functions Revision
+Function	Output	Common Use
+ReLU	0 થી infinity	Hidden layers
+Sigmoid	0 થી 1	Binary output
+Tanh	-1 થી +1	કેટલીક hidden layers
+Softmax	Classes ની probability	Multi-class output
+યાદ રાખવાની સરળ રીત:
+- Hidden Layer → ReLU.
+- Binary Classification → Sigmoid.
+- Multi-class Classification → Softmax.
+5. Dense Neural Network શું છે?
+Dense Neural Network માં એક layer ના દરેક neuron નો connection આગળની layer ના બધા neurons સાથે હોય છે.
+mdpi.com
+
+
+ધારો કે આપણે આ architecture બનાવીએ:
+Input Layer       4 Features
+      |
+      v
+Hidden Layer 1    16 Neurons (ReLU)
+      |
+      v
+Hidden Layer 2    8 Neurons (ReLU)
+      |
+      v
+Output Layer      1 Neuron (Sigmoid)
+
+
+આમાં:
+- Input features = 4.
+- Hidden Layer 1 = 16 neurons.
+- Hidden Layer 2 = 8 neurons.
+- Output Layer = 1 neuron.
+અહીં આપણે 3 Dense layers ગણીએ છીએ. Input layer અલગથી input shape define કરે છે.
+
+આ જ આપણું 3-layer ANN architecture છે.
+6. Model Compile કરવું એટલે શું?
+હવે model architecture બનાવી લીધું. પરંતુ model ને train કરતાં પહેલાં કેટલીક settings આપવી પડે છે.
+
+English Definition: Compiling a model configures its optimizer, loss function, and evaluation metrics before training.
+
+ગુજરાતીમાં: Model train કરતાં પહેલાં Optimizer, Loss Function અને Metrics નક્કી કરવાની પ્રક્રિયાને Compile કહે છે.
+Example
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+
+આ ત્રણ વસ્તુઓ સમજીએ:
+A. Optimizer
+Optimizer model ના weights update કરે છે.
+
+Examples:
+- SGD
+- Adam
+- RMSProp
+- Momentum
+અગાઉના Session 9.11 માં આપણે આ શીખ્યા છે.
+B. Loss Function
+Loss Function બતાવે છે કે model ની prediction કેટલી ખોટી છે.
+
+Binary classification માટે:
+loss="binary_crossentropy"
+
+
+આ loss function actual binary label અને predicted probability વચ્ચેની error માપે છે.
+C. Metrics
+Metrics model નું performance માપે છે.
+metrics=["accuracy"]
+
+
+Example:
+
+જો 100 predictions માંથી 90 correct હોય તો accuracy 90% થાય.
+\[
+Accuracy=\frac{Correct\ Predictions}{Total\ Predictions}
+\]
+
+યાદ રાખો:
+Compile Parameter	કામ
+Optimizer	Weights update
+Loss	Prediction error
+Metrics	Performance measurement
+7. Model.fit() – Training કેવી રીતે થાય છે?
+English Definition: The fit() method trains a model using training data for a specified number of epochs.
+
+ગુજરાતીમાં: fit() દ્વારા model ને training data આપીને શીખવવામાં આવે છે.
+Basic Syntax
+model.fit(
+    X_train,
+    y_train,
+    epochs=50,
+    batch_size=32
+)
+
+
+અહીં:
+- X_train = Input training data.
+- y_train = Actual output labels.
+- epochs = આખા training dataset પર model કેટલી વાર train થશે.
+- batch_size = એક update પહેલાં કેટલા samples process થશે.
+Epoch શું છે?
+ધારો કે તમારી પાસે 1000 student records છે.
+
+જો:
+epochs=10
+
+
+તો model આખા training dataset પર 10 વખત learning કરશે.
+Batch Size શું છે?
+ધારો કે:
+batch_size=100
+
+
+તો એક epoch માં 100 samples ના batches બનાવવામાં આવશે.
+
+1000 samples હોય તો 10 batches થશે.
+rahulsahay19.medium.com
+
+
+Training વખતે શું થાય છે?
+1. Model input લે છે.
+2. Forward propagation દ્વારા prediction કરે છે.
+3. Loss calculate થાય છે.
+4. Backpropagation દ્વારા gradients calculate થાય છે.
+5. Optimizer weights update કરે છે.
+6. આગળના batch પર process થાય છે.
+આ પ્રક્રિયા training દરમિયાન વારંવાર થાય છે.
+8. Training Callbacks શું છે?
+આજના session નો ખૂબ જ મહત્વનો concept છે.
+
+English Definition: Callbacks are functions that execute automatically at specific stages during model training.
+
+ગુજરાતીમાં: Model training દરમિયાન ચોક્કસ સમયે automatically execute થતી functions ને Callbacks કહે છે.
+
+ધારો કે તમે એક વિદ્યાર્થીને પરીક્ષા માટે train કરો છો.
+
+Teacher વચ્ચે વચ્ચે:
+- Progress check કરે.
+- Improvement ના થાય તો strategy બદલે.
+- Best performance save કરે.
+- જરૂર પડે તો training રોકે.
+Callbacks પણ training માં આવું જ કામ કરે છે.
+A. EarlyStopping
+જો validation loss સુધરતો ન હોય તો training રોકે છે.
+from tensorflow.keras.callbacks import EarlyStopping
+
+early_stop = EarlyStopping(
+    monitor="val_loss",
+    patience=5,
+    restore_best_weights=True
+)
+
+
+અહીં:
+- monitor="val_loss" = Validation loss check કરવો.
+- patience=5 = 5 epochs સુધી improvement ન થાય તો training stop.
+- restore_best_weights=True = Best validation performance વાળા weights પાછા લાવવા.
+B. ModelCheckpoint
+Training દરમિયાન best model save કરે છે.
+from tensorflow.keras.callbacks import ModelCheckpoint
+
+checkpoint = ModelCheckpoint(
+    "best_model.keras",
+    monitor="val_loss",
+    save_best_only=True
+)
+
+
+અહીં:
+- "best_model.keras" = Model save થવાનું filename.
+- monitor="val_loss" = Validation loss જોવો.
+- save_best_only=True = Best model જ save કરવો.
+C. ReduceLROnPlateau
+Validation performance સુધરતી ન હોય તો learning rate ઘટાડે છે.
+from tensorflow.keras.callbacks import ReduceLROnPlateau
+
+reduce_lr = ReduceLROnPlateau(
+    monitor="val_loss",
+    factor=0.5,
+    patience=3,
+    min_lr=0.00001
+)
+
+
+અહીં:
+- factor=0.5 = Learning rate અડધો થશે.
+- patience=3 = 3 epochs રાહ જોશે.
+- min_lr = Learning rate ની minimum limit.
+Callbacks Difference
+Callback	કામ
+EarlyStopping	Training stop
+ModelCheckpoint	Best model save
+ReduceLROnPlateau	Learning rate ઘટાડે
+Trainer માટે યાદ રાખવાની રીત:
+- EarlyStopping = Stop.
+- ModelCheckpoint = Save.
+- ReduceLROnPlateau = Slow down.
+9. Practical 1 – Customer Churn Prediction using 3-Layer ANN
+Practical 1
+ Beginner to Intermediate
+
+
+Real-life project: કોઈ customer કંપનીની service છોડશે કે company સાથે રહેશે તે predict કરવું.
+
+આને Customer Churn Prediction કહે છે.
+
+ધારો કે તમારી પાસે એક telecom company નો data છે.
+
+તેમાં આ information છે:
+Feature	Meaning
+Monthly Charges	દર મહિનાનો ખર્ચ
+Tenure	Customer કેટલા મહિના રહ્યો
+Support Calls	કેટલા support calls કર્યા
+Internet Usage	Internet નો ઉપયોગ
+Late Payments	Late payments
+Contract Length	Contract નો સમય
+Satisfaction Score	Satisfaction
+Extra Services	Additional services
+Output:
+- 0 = Customer Stay.
+- 1 = Customer Churn.
+આપણે demonstration માટે synthetic dataset બનાવીશું, એટલે real customer data ની જરૂર નહીં પડે.
+Step 1 – Required Libraries Install કરો
+જો libraries install ન હોય તો VS Code Terminal માં:
+python -m pip install tensorflow numpy pandas scikit-learn matplotlib
+
+
+પછી Jupyter Notebook માં:
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import tensorflow as tf
+
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Input, Dense
+from tensorflow.keras.callbacks import (
+    EarlyStopping,
+    ReduceLROnPlateau
+)
+
+
+Step 2 – Dataset બનાવો
+X, y = make_classification(
+    n_samples=1200,
+    n_features=8,
+    n_informative=6,
+    n_redundant=1,
+    n_classes=2,
+    random_state=42
+)
+
+print("Input Shape:", X.shape)
+print("Output Shape:", y.shape)
+
+
+Expected output:
+Input Shape: (1200, 8)
+Output Shape: (1200,)
+
+
+સમજીએ:
+- 1200 = Total customer records.
+- 8 = Input features.
+- 2 classes = Stay અને Churn.
+Step 3 – Dataset ને DataFrame માં જુઓ
+columns = [
+    "MonthlyCharges",
+    "Tenure",
+    "SupportCalls",
+    "InternetUsage",
+    "LatePayments",
+    "ContractLength",
+    "Satisfaction",
+    "ExtraServices"
+]
+
+df = pd.DataFrame(X, columns=columns)
+
+df["Churn"] = y
+
+print(df.head())
+
+
+આથી students ને dataset table સ્વરૂપે દેખાશે.
+
+નોંધ: આ generated values છે, actual telecom billing values નથી.
+Step 4 – Train અને Test Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+
+- Training data = 80%.
+- Testing data = 20%.
+- stratify=y = બંને classes નું proportion જાળવવામાં મદદ કરે છે.
+Step 5 – Feature Scaling
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+
+X_test = scaler.transform(X_test)
+
+
+Feature scaling એટલે input features ને comparable scale પર લાવવું.
+
+ખાસ ધ્યાન: fit_transform() માત્ર training data પર કરો. Test data પર transform() કરો.
+Step 6 – 3-Layer ANN બનાવો
+model = Sequential([
+    Input(shape=(8,)),
+
+    Dense(16, activation="relu"),
+
+    Dense(8, activation="relu"),
+
+    Dense(1, activation="sigmoid")
+])
+
+
+Architecture:
+Input
+8 Features
+
+Hidden Layer 1
+16 Neurons
+ReLU
+
+Hidden Layer 2
+8 Neurons
+ReLU
+
+Output Layer
+1 Neuron
+Sigmoid – Churn / Stay
+
+
+અહીં 3 Dense layers છે. Input shape 8 છે કારણ કે 8 features છે.
+Step 7 – Model Summary જુઓ
+model.summary()
+
+
+Parameter calculation:
+
+Layer 1:
+\[
+(8\times16)+16=144
+\]
+
+Layer 2:
+\[
+(16\times8)+8=136
+\]
+
+Layer 3:
+\[
+(8\times1)+1=9
+\]
+
+Total:
+\[
+144+136+9=\boxed{289}
+\]
+
+એટલે આ model માં 289 trainable parameters છે.
+Step 8 – Model Compile કરો
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+
+સમજીએ:
+- Adam = Optimizer.
+- Binary Crossentropy = Binary classification loss.
+- Accuracy = Model performance metric.
+Step 9 – Callbacks બનાવો
+early_stop = EarlyStopping(
+    monitor="val_loss",
+    patience=5,
+    restore_best_weights=True
+)
+
+reduce_lr = ReduceLROnPlateau(
+    monitor="val_loss",
+    factor=0.5,
+    patience=3,
+    min_lr=0.00001
+)
+
+
+અહીં validation loss improve ન થાય તો learning rate ઘટી શકે છે અને training યોગ્ય સમયે stop થઈ શકે છે.
+Step 10 – Model Train કરો
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=50,
+    batch_size=32,
+    validation_split=0.2,
+    callbacks=[early_stop, reduce_lr],
+    verbose=1
+)
+
+
+આ સૌથી મહત્વની line છે.
+
+અહીં:
+- epochs=50 = Maximum 50 epochs.
+- batch_size=32 = 32 samples નો batch.
+- validation_split=0.2 = Training data માંથી 20% validation માટે.
+- callbacks = Early Stopping અને Reduce Learning Rate.
+Step 11 – Model Evaluate કરો
+loss, accuracy = model.evaluate(
+    X_test,
+    y_test
+)
+
+print("Test Loss:", loss)
+
+print("Test Accuracy:", accuracy)
+
+
+જો accuracy 0.90 આવે તો:
+\[
+0.90\times100=90\%
+\]
+
+એટલે test data માં 90% predictions સાચાં છે.
+Step 12 – New Customer Prediction
+new_customer = np.array([[
+    70, 12, 4, 8, 2, 1, 3, 2
+]], dtype="float32")
+
+new_customer_scaled = scaler.transform(new_customer)
+
+prediction = model.predict(new_customer_scaled)
+
+print("Prediction Score:", prediction[0][0])
+
+if prediction[0][0] >= 0.5:
+    print("Customer may Churn")
+else:
+    print("Customer may Stay")
+
+
+અહીં 0.5 threshold છે.
+- Output 0.80 → Class 1.
+- Output 0.20 → Class 0.
+આ model synthetic dataset પરથી શીખ્યો છે. એટલે આ prediction માત્ર learning demonstration છે, actual customer churn decision માટે નહીં.
+Step 13 – Training Loss Graph
+plt.plot(history.history["loss"], label="Training Loss")
+
+plt.plot(history.history["val_loss"], label="Validation Loss")
+
+plt.title("ANN Training and Validation Loss")
+
+plt.xlabel("Epoch")
+
+plt.ylabel("Loss")
+
+plt.legend()
+
+plt.show()
+
+
+આ graph દ્વારા તમે જોઈ શકશો કે training અને validation loss કેવી રીતે બદલાય છે.
+
+આ Practical માં તમે શું શીખ્યા?
+- 3-layer ANN બનાવવું.
+- Dense layers add કરવી.
+- ReLU અને Sigmoid વાપરવા.
+- Model compile અને train કરવું.
+- Callbacks લાગુ કરવું.
+- Test performance અને new prediction મેળવવું.
+10. Practical 2 – Student Pass/Fail Prediction using ANN
+Practical 2
+ Real-life learning example
+
+
+હવે બીજા practical માં આપણે Student Result Prediction કરીશું.
+
+Problem: વિદ્યાર્થી Pass થશે કે Fail?
+
+Inputs:
+1. Study Hours
+2. Attendance
+3. Previous Marks
+4. Assignment Score
+Output:
+- 0 = Fail.
+- 1 = Pass.
+આ વખતે આપણે ModelCheckpoint પણ શીખીશું, જેથી training દરમિયાન best model save થાય.
+Step 1 – Libraries Import કરો
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import make_classification
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.preprocessing import StandardScaler
+
+from tensorflow.keras import Sequential
+
+from tensorflow.keras.layers import Input, Dense
+
+from tensorflow.keras.callbacks import (
+    EarlyStopping,
+    ModelCheckpoint,
+    ReduceLROnPlateau
+)
+
+
+Step 2 – Student Dataset બનાવો
+X, y = make_classification(
+    n_samples=1000,
+    n_features=4,
+    n_informative=4,
+    n_redundant=0,
+    n_classes=2,
+    class_sep=1.2,
+    random_state=42
+)
+
+
+આ generated dataset માં 4 input features અને 2 classes છે.
+
+Feature names આપીએ:
+df = pd.DataFrame(
+    X,
+    columns=[
+        "StudyHours",
+        "Attendance",
+        "PreviousMarks",
+        "AssignmentScore"
+    ]
+)
+
+df["Result"] = y
+
+print(df.head())
+
+
+નોંધ: આ demonstration dataset છે. આ values ને actual study hours અથવા marks તરીકે interpret ન કરવી.
+Step 3 – Dataset Split કરો
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+
+Step 4 – Scaling કરો
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+
+X_test = scaler.transform(X_test)
+
+
+Step 5 – 3-Layer ANN બનાવો
+model = Sequential([
+    Input(shape=(4,)),
+
+    Dense(16, activation="relu"),
+
+    Dense(8, activation="relu"),
+
+    Dense(1, activation="sigmoid")
+])
+
+
+અહીં:
+- 4 input features.
+- 16 neurons.
+- 8 neurons.
+- 1 output neuron.
+Step 6 – Summary અને Parameter Count
+model.summary()
+
+
+Parameter calculation:
+Layer	Calculation	Parameters
+Dense 1	(4 × 16) + 16	80
+Dense 2	(16 × 8) + 8	136
+Dense 3	(8 × 1) + 1	9
+Total		225
+Step 7 – Model Compile કરો
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+
+Step 8 – ત્રણ Callbacks બનાવો
+early_stop = EarlyStopping(
+    monitor="val_loss",
+    patience=5,
+    restore_best_weights=True
+)
+
+checkpoint = ModelCheckpoint(
+    "best_student_model.keras",
+    monitor="val_loss",
+    save_best_only=True
+)
+
+reduce_lr = ReduceLROnPlateau(
+    monitor="val_loss",
+    factor=0.5,
+    patience=3,
+    min_lr=0.00001
+)
+
+
+હવે:
+- EarlyStopping = Training રોકે છે.
+- ModelCheckpoint = Best model save કરે છે.
+- ReduceLROnPlateau = Learning rate ઘટાડે છે.
+Step 9 – Model Training
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=100,
+    batch_size=32,
+    validation_split=0.2,
+    callbacks=[
+        early_stop,
+        checkpoint,
+        reduce_lr
+    ],
+    verbose=1
+)
+
+
+આ વખતે maximum 100 epochs રાખ્યા છે. પરંતુ Early Stopping ને કારણે training પહેલાં પણ અટકી શકે છે.
+Step 10 – Saved Model Load કરો
+best_model = tf.keras.models.load_model(
+    "best_student_model.keras"
+)
+
+
+આથી checkpoint દ્વારા save થયેલો best model load થશે.
+Step 11 – Test Performance
+loss, accuracy = best_model.evaluate(
+    X_test,
+    y_test
+)
+
+print("Test Loss:", loss)
+
+print("Test Accuracy:", accuracy)
+
+
+Step 12 – New Student Prediction
+new_student = np.array([[
+    7, 85, 75, 80
+]], dtype="float32")
+
+new_student_scaled = scaler.transform(new_student)
+
+prediction = best_model.predict(new_student_scaled)
+
+print("Prediction:", prediction[0][0])
+
+if prediction[0][0] >= 0.5:
+    print("Student Pass")
+else:
+    print("Student Fail")
+
+
+આ generated dataset પરનું demonstration છે. Real student result predict કરવા actual labeled student data જરૂરી છે.
+Step 13 – Accuracy Graph
+plt.plot(
+    history.history["accuracy"],
+    label="Training Accuracy"
+)
+
+plt.plot(
+    history.history["val_accuracy"],
+    label="Validation Accuracy"
+)
+
+plt.title("Training vs Validation Accuracy")
+
+plt.xlabel("Epoch")
+
+plt.ylabel("Accuracy")
+
+plt.legend()
+
+plt.show()
+
+
+આ Practical માં શું શીખ્યા?
+1. ANN model બનાવવું.
+2. Callbacks ના ત્રણ પ્રકારનો ઉપયોગ.
+3. Best model save કરવો.
+4. Saved model load કરવો.
+5. New student માટે prediction.
+6. Accuracy અને Loss graph જોવો.
+11. Binary Classification માટે કઈ Settings પસંદ કરવી?
+આ table ખાસ યાદ રાખજો. Students ઘણી વખત output activation અને loss function માં confuse થાય છે.
+Problem	Output Layer	Loss Function
+Binary Classification	"Dense(1, activation=""sigmoid"")"	binary_crossentropy
+Multi-class Classification	"Dense(3, activation=""softmax"")"	categorical_crossentropy અથવા sparse_categorical_crossentropy
+Regression	Dense(1)	mse અથવા mae
+ઉદાહરણ:
+
+Student Pass/Fail:
+Dense(1, activation="sigmoid")
+
+
+Apple, Banana, Orange:
+Dense(3, activation="softmax")
+
+
+House Price Prediction:
+Dense(1)
+
+
+12. Model Training ના મહત્વના Functions
+Function	Meaning
+model.add()	Sequential model માં layer add કરે
+model.compile()	Optimizer, loss અને metrics set કરે
+model.fit()	Model train કરે
+model.evaluate()	Test data પર performance check કરે
+model.predict()	Prediction આપે
+model.summary()	Architecture અને parameters બતાવે
+model.save()	Model save કરે
+load_model()	Saved model load કરે
+Complete ANN Flow
+1. Dataset
+
+X અને y
+
+2. Preprocessing
+
+Split અને Scaling
+
+3. Build Model
+
+Input + Hidden + Output
+
+4. Compile
+
+Optimizer + Loss + Metrics
+
+5. Fit
+
+Training + Callbacks
+
+6. Evaluate & Predict
+
+Performance અને New Prediction
+
+
+13. Interview Questions & Answers
+Q1. What is ANN?
+
+English: ANN is a machine learning model inspired by the human brain that learns patterns using connected artificial neurons.
+
+ગુજરાતી: Neurons અને layers ની મદદથી data માંથી patterns શીખતું model.
+
+Q2. What is a Dense Layer?
+
+English: A Dense layer is a fully connected layer where every neuron receives input from all neurons in the previous layer.
+
+ગુજરાતી: આગળની layer ના બધા neurons સાથે connected હોય તેવી layer.
+
+Q3. What is an activation function?
+
+English: An activation function introduces non-linearity into a neural network.
+
+ગુજરાતી: Network ને complex patterns શીખવામાં મદદ કરે છે.
+
+Q4. Why do we use ReLU?
+
+English: ReLU is commonly used in hidden layers because it is simple and helps many networks train effectively.
+
+ગુજરાતી: Hidden layers માં non-linearity આપવા માટે ReLU સામાન્ય રીતે વપરાય છે.
+
+Q5. Why do we use Sigmoid?
+
+English: Sigmoid converts an output into a value between zero and one, making it useful for binary classification.
+
+ગુજરાતી: Binary classification માં 0 અને 1 વચ્ચે output આપવા માટે.
+
+Q6. What is model.compile()?
+
+English: It configures the optimizer, loss function, and metrics before training.
+
+ગુજરાતી: Training પહેલાં optimizer, loss અને metrics નક્કી કરે છે.
+
+Q7. What is model.fit()?
+
+English: It trains a neural network using the provided training data.
+
+ગુજરાતી: Training data દ્વારા model ને શીખવે છે.
+
+Q8. What is an Epoch?
+
+English: One epoch means one complete pass through the training dataset.
+
+ગુજરાતી: આખા training dataset પર એક વાર training થવી.
+
+Q9. What is Batch Size?
+
+English: Batch size is the number of training samples processed before a model update.
+
+ગુજરાતી: એક update પહેલાં process થતા samples ની સંખ્યા.
+
+Q10. What are Callbacks?
+
+English: Callbacks are functions that execute automatically during specific stages of model training.
+
+ગુજરાતી: Training દરમિયાન automatically કામ કરતી functions.
+
+Q11. What is EarlyStopping?
+
+English: EarlyStopping stops training when the monitored validation metric stops improving.
+
+ગુજરાતી: Validation performance સુધરતી ન હોય તો training રોકે છે.
+
+Q12. What is ModelCheckpoint?
+
+English: ModelCheckpoint saves the model when the monitored metric improves.
+
+ગુજરાતી: Performance સુધરે ત્યારે model save કરે છે.
+14. Trainer તરીકે Students ને કેવી રીતે શીખવવું?
+આ session માં તમે પહેલાં board પર આ architecture દોરજો:
+          INPUT
+            |
+       Dense (16)
+          ReLU
+            |
+       Dense (8)
+          ReLU
+            |
+       Dense (1)
+        Sigmoid
+            |
+       PASS / FAIL
+
+
+પછી students ને પૂછજો:
+1. Input માં કેટલા features છે?
+2. Hidden layer માં કેટલા neurons છે?
+3. Binary classification માટે Sigmoid કેમ?
+4. Compile માં Adam અને Binary Crossentropy કેમ?
+5. Training માં epochs અને batch size નો અર્થ શું?
+6. EarlyStopping શું કામ કરે છે?
+Suggested 90-minute teaching plan
+Time	Topic
+10 min	ANN અને Neuron
+15 min	Dense Layers અને Neurons
+15 min	Activation Functions
+10 min	Compile અને Fit
+10 min	Callbacks
+30 min	Practical demonstration
+15. Student Homework
+1. ANN શું છે? Diagram સાથે સમજાવો.
+2. Dense Layer શું છે?
+3. ReLU અને Sigmoid વચ્ચેનો તફાવત લખો.
+4. Binary classification માટે કઈ output activation વપરાય?
+5. model.compile() ના ત્રણ parameters સમજાવો.
+6. Epoch અને Batch Size વચ્ચેનો તફાવત લખો.
+7. EarlyStopping અને ModelCheckpoint નો ઉપયોગ સમજાવો.
+8. 3-layer ANN બનાવીને Student Pass/Fail predict કરો.
+16. Quick Revision – આખો Session એક નજરમાં
+આ 10 points યાદ રાખજો:
+1. ANN = Artificial Neural Network.
+2. Neuron = Basic building block.
+3. Dense = Fully Connected Layer.
+4. ReLU = Hidden Layer માટે સામાન્ય activation.
+5. Sigmoid = Binary Classification.
+6. Softmax = Multi-class Classification.
+7. Compile = Optimizer + Loss + Metrics.
+8. Fit = Training.
+9. Epoch = One complete pass over training data.
+10. Callbacks = Automatic training controls.
+
+તમારા માટે ખાસ Trainer Advice: Practical 1 માં Customer Churn Prediction સમજાવતી વખતે students ને એક જ architecture માં neurons 8, 16 અને 32 કરીને experiment કરાવો. પછી training અને validation accuracy compare કરાવો. તેમને સમજાશે કે વધારે neurons રાખવાથી હંમેશાં model સારું બને એવું નથી.
+
+આ session નો મુખ્ય મુદ્દો છે: Keras માં ANN Architecture બનાવવું, Compile કરવું, Fit દ્વારા Train કરવું અને Callbacks દ્વારા Training Control કરવું
